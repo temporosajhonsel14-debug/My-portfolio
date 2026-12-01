@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio website</title>
+  <title>Portfolio Website | Jhonsel Temporosa</title>
   <link rel="stylesheet" href="Design.css">
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 </head>
 <body>
-  
+
   <nav>
     <a href="#" class="logo"><span>My Portfolio</span></a>
 
@@ -19,28 +19,34 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
 
-  <button class="menu-btn" id="menu-toggle-btn" aria-label="Toggle Navigation Menu">
-  <span>Menu</span>
-  <i class="bx bx-menu" id="menu-icon"></i>
-</button>
+    <div class="nav-actions">
+      <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle Dark or Light Mode" title="Switch Theme">
+        <i class="bx bx-sun" id="theme-icon"></i>
+      </button>
 
-    <a href="#contact" class="btn nav-btn">Contact me</a>
+      <button class="menu-btn" id="menu-toggle-btn" aria-label="Toggle Navigation Menu">
+        <span>Menu</span>
+        <i class="bx bx-menu" id="menu-icon"></i>
+      </button>
+
+      <a href="#contact" class="btn nav-btn">Contact me</a>
+    </div>
   </nav>
 
   <!-- Home section -->
   <section id="home">
-    <img src="mypic.jpg" alt="">
+    <img src="mypic.jpg" alt="Jhonsel Temporosa">
 
     <div class="info-box">
       <div>
         <h1><span>Hello, I'm Jhonsel</span></h1>
-        <h3><span>I am a student in Catsu</span> <span>Located in Calatagan Virac Catanduanaes</span></h3>
-        <p>Hi I am Jhonsel Temporosa Student of Catanduanes State University.</p>
+        <h3><span>I am a student in Catsu</span> <span>Located in Calatagan Virac Catanduanes</span></h3>
+        <p>Hi I am Jhonsel Temporosa, Student of Catanduanes State University.</p>
       </div>
     </div>
-    
+
     <div class="btn-box">
-      <a href="#" class="btn">Help me</a>
+      <button type="button" id="help-btn" class="btn">Help me</button>
       <a href="#contact" class="btn">Contact Me</a>
     </div>
   </section>
@@ -48,14 +54,12 @@
   <!-- About me -->
   <section id="about">
     <div class="about-box">
-
       <div class="about-info">
         <h1><span>About me</span></h1>
-        <p>I lived in San Jose Oco Viga Ctanduanes 
+        <p>
+          I live in San Jose Oco Viga Catanduanes
           <br>Born on January 27, 2007
-          <br> I am currently taking the course Bachelor of Scienece in Computer Scienece
-
-
+          <br>I am currently taking the course Bachelor of Science in Computer Science
         </p>
       </div>
 
@@ -74,102 +78,135 @@
           </li>
         </ul>
       </div>
-
     </div>
 
-    <img src="mypic.jpg" alt="">
+    <img src="mypic.jpg" alt="Jhonsel Temporosa">
   </section>
 
- <!-- Achievement Section -->
-<section id="achievement">
-  <h1 class="header"><span>Achievement</span></h1>
+  <!-- Achievement Section -->
+  <section id="achievement">
+    <h1 class="header"><span>Achievement</span></h1>
 
-  <div class="achievement-container">
-    <div class="box">
-      <div class="img-box">
-        <img src="dlc.jpg" alt="">
+    <div class="achievement-container">
+      <div class="box">
+        <div class="img-box">
+          <img src="dlc.jpg" alt="SJNHS Drum and Lyre Corps">
+        </div>
+        <h1><span>Part of SJNHS DLC</span></h1>
+        <p>
+          I was once a part of our school DLC from grade 10 to grade 12,
+          and the remarkable part in that time was our first time competition
+          in Catanduangan Festival where we were only one step ahead shorter
+          of getting first place in that competition.
+        </p>
       </div>
-      <h1><span>Part of SJNHS DLC</span></h1>
-      <p>I once a part of our school DLC from garde 10 to grade 12 
-        and the remarkable part in that time is our firts time competition 
-        in Catanduangan Festival we our only one step ahead shorter we only
-         got the firts place in that 
-        compition.
-      </p>
-    </div>
 
-    <div class="box">
-      <div class="img-box">
-        <img src="OIP.jpg" alt="">
+      <div class="box">
+        <div class="img-box">
+          <img src="OIP.jpg" alt="Chess Municipal Meet">
+        </div>
+        <h1><span>4th place in chess</span></h1>
+        <p>
+          I once competed in our municipal meet in chess. At that time I was new
+          to the game called chess and didn't have enough time to prepare and
+          practice, so I placed 4th.
+        </p>
       </div>
-      <h1><span>4th place in chess</span></h1>
-      <p> I once compet in our municipal meet in chess that time i was new
-        to the game called chess I don't have enough time to prepare and
-        practice so i only got 4th place </p>
     </div>
-  </div>
-</section>
+  </section>
 
   <!-- Contact section -->
   <section id="contact">
-
     <h1 class="header"><span>Contact</span></h1>
 
-    <form action="#">
+    <form id="contact-form" action="https://formsubmit.co/ajax/temporosajhonsel14@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New Message from Your Portfolio Website">
+      <input type="hidden" name="_captcha" value="false">
+
       <div class="input-box">
         <span>Full Name</span>
-        <input type="text" placeholder="Enter Your Full Name">
+        <input type="text" name="name" id="sender-name" placeholder="Enter Your Full Name" required>
       </div>
-      
+
       <div class="input-box">
         <span>Your Email</span>
-        <input type="email" placeholder="Enter Your Email">
+        <input type="email" name="email" id="sender-email" placeholder="Enter Your Email" required>
       </div>
 
       <div class="input-box">
         <span>Your Message</span>
-        <textarea rows="4" placeholder="Enter Your Message"></textarea>
+        <textarea name="message" id="sender-message" rows="4" placeholder="Enter Your Message" required></textarea>
       </div>
 
-      <button type="submit" class="btn">Submit</button>
+      <button type="submit" id="submit-btn" class="btn">Submit</button>
+      <p id="form-status" class="form-status" aria-live="polite"></p>
     </form>
   </section>
 
   <!-- Footer -->
   <footer>
     <div class="col-left">
-        <div class="col-box">
-            <a href="https://maps.google.com/?q=San+Jose+Oco,+Viga,+Catanduanes" target="_blank" rel="noopener noreferrer" class="location-link">
-              <i class="bx bx-map"></i>
-              <span>San Jose Oco, Viga, Catanduanes</span>
-            </a>
-        </div>
+      <div class="col-box">
+        <a href="https://maps.google.com/?q=San+Jose+Oco,+Viga,+Catanduanes" target="_blank" rel="noopener noreferrer" class="location-link">
+          <i class="bx bx-map"></i>
+          <span>San Jose Oco, Viga, Catanduanes</span>
+        </a>
+      </div>
 
-        <div class="col-box">
-            <i class="bx bx-phone"></i>
-            <span>09302618684</span>
-        </div>
+      <div class="col-box">
+        <a href="tel:09302618684" class="location-link">
+          <i class="bx bx-phone"></i>
+          <span>09302618684</span>
+        </a>
+      </div>
 
-        <div class="col-box">
-            <i class="bx bx-envelope"></i>
-            <span>temporosajhonsel14@gmail.com</span>
-        </div>
+      <div class="col-box">
+        <a href="mailto:temporosajhonsel14@gmail.com" class="location-link">
+          <i class="bx bx-envelope"></i>
+          <span>temporosajhonsel14@gmail.com</span>
+        </a>
+      </div>
 
-        <!-- Social Media Icons -->
-        <div class="social-icons">
-          <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
-          <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-          <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
-        </div>
+      <!-- Social Media Icons -->
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+      </div>
     </div>
 
     <div class="col-right">
-        <span>About My journey to College</span>
-        <p>hatdog</p>
+      <span>About My journey to College</span>
+      <p>Stepping into BS Computer Science at Catanduanes State University and building projects one step at a time.</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- GCash Modal ("Help me") -->
+  <div id="gcash-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="gcash-modal-title">
+    <div class="modal-card">
+      <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close GCash Modal">
+        <i class="bx bx-x"></i>
+      </button>
 
+      <h2 id="gcash-modal-title"><span>Support via GCash</span></h2>
+      <p class="modal-subtitle">Scan the InstaPay / GCash QR code below (transfer fees may apply):</p>
+
+      <div class="gcash-img-box">
+        <img src="gcash.jpg" alt="GCash QR Code for DA**A M** O.">
+      </div>
+
+      <div class="gcash-details">
+        <p><strong>Account Name:</strong> DA**A M** O.</p>
+        <p class="gcash-meta"><strong>Mobile No.:</strong> <span id="gcash-number" class="gcash-num-text">+63 948 026 ••••</span></p>
+        <p class="gcash-meta"><strong>User ID:</strong> <span class="gcash-id-text">•••••••••••2TWBDW</span></p>
+        <button type="button" id="copy-gcash-btn" class="btn copy-btn">
+          <i class="bx bx-copy"></i> Copy Mobile No.
+        </button>
+        <p id="copy-feedback" class="copy-feedback"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

@@ -1,3 +1,6 @@
+/* =========================================
+   1. GLOBAL RESET & BASE TYPOGRAPHY
+   ========================================= */
 * {
     margin: 0;
     padding: 0;
@@ -8,17 +11,49 @@
     font-family: 'Times New Roman', serif;
 }
 
+/* Dark mode theme variables (default) */
 :root {
     --background: rgb(24, 24, 24);
-    --second-background: rgb(21, 21, 21);
+    --second-background: rgb(32, 32, 32);
+    --nav-bg: rgba(9, 9, 9, 0.95);
+    --text-color: #ffffff;
+    --muted-text: #d6d6d6;
+    --nav-link-color: antiquewhite;
+    --border-color: rgb(52, 52, 52);
+    --btn-border: #ffffff;
+    --btn-hover-bg: #ffffff;
+    --btn-hover-text: rgb(24, 24, 24);
+    --social-bg: #2a2a2a;
+    --accent-grad: linear-gradient(to right, #deee07, #08e94f);
+}
+
+/* Light mode theme overrides applied when body has .light-mode */
+body.light-mode {
+    --background: #f5f7fb;
+    --second-background: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.95);
+    --text-color: #16181d;
+    --muted-text: #444b59;
+    --nav-link-color: #1f2430;
+    --border-color: #dce1ec;
+    --btn-border: #16181d;
+    --btn-hover-bg: #16181d;
+    --btn-hover-text: #ffffff;
+    --social-bg: #e7ebf3;
+    --accent-grad: linear-gradient(to right, #2563eb, #059669);
 }
 
 body {
     min-height: 100vh;
     background-color: var(--background);
     overflow-x: hidden;
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* =========================================
+   2. NAVIGATION BAR & THEME BUTTON
+   ========================================= */
 nav {
     position: fixed;
     top: 0;
@@ -27,9 +62,11 @@ nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: rgba(9, 9, 9, 0.95);
+    background-color: var(--nav-bg);
     backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
     z-index: 1000;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 nav ul {
@@ -39,8 +76,8 @@ nav ul {
 }
 
 nav ul a {
-    color: antiquewhite;
-    opacity: 0.7;
+    color: var(--nav-link-color);
+    opacity: 0.8;
     transition: 0.2s ease-in-out;
 }
 
@@ -48,11 +85,17 @@ nav ul a:hover {
     opacity: 1;
 }
 
+/* Right-side action buttons in navbar (theme, mobile menu, contact) */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+}
+
 .logo {
     font-size: 2em;
-    color: white;
     font-weight: 800;
-    opacity: 0.8;
+    opacity: 0.9;
     transition: 0.2s ease-in-out;
 }
 
@@ -60,14 +103,15 @@ nav ul a:hover {
     opacity: 1;
 }
 
+/* Shared button styling */
 .btn {
-    padding: 0.5em 1em;
-    color: white;
+    padding: 0.5em 1.2em;
+    color: var(--text-color);
     font-weight: 500;
     letter-spacing: 1px;
     border-radius: 0.5em;
     font-size: 1.1em;
-    border: 2px solid white;
+    border: 2px solid var(--btn-border);
     background: transparent;
     cursor: pointer;
     transition: 0.3s ease-in-out;
@@ -75,45 +119,89 @@ nav ul a:hover {
     text-align: center;
 }
 
-.btn:hover {
-    background-color: white;
-    color: var(--background);
+.btn:hover:not(:disabled) {
+    background-color: var(--btn-hover-bg);
+    color: var(--btn-hover-text);
 }
 
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Circular dark/light mode switcher */
+.theme-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #5272ff;
+    background-color: var(--second-background);
+    color: var(--text-color);
+    font-size: 1.35em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.25s ease-in-out;
+}
+
+.theme-btn:hover {
+    background-color: #5272ff;
+    color: #ffffff;
+    transform: rotate(15deg);
+}
+
+/* Gradient text highlight for span elements */
 span {
-    background: linear-gradient(to right, #5272ff, #f23eff);
+    background: var(--accent-grad);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
 }
 
-#menu {
-    color: white;
-    font-size: 2.5em;
-    display: none;
-    cursor: pointer;
+.header {
+    text-align: center;
+    font-size: 3em;
+    margin-bottom: 1.2em;
 }
 
 section {
     min-height: 100vh;
     padding: 7em 10% 3em;
+    transition: background-color 0.3s ease;
 }
 
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+    background-color: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #5272ff, #f23eff);
+    border-radius: 5px;
+}
+
+/* =========================================
+   3. HOME SECTION
+   ========================================= */
 #home {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 2em;
-    color: white;
 }
 
+/* Circular avatar: cover fills circle, top position protects head framing */
 #home img {
     width: 180px;
     height: 180px;
     object-fit: cover;
+    object-position: center top;
     border-radius: 50%;
     margin-top: 1em;
+    border: 3px solid #5272ff;
 }
 
 .info-box {
@@ -121,7 +209,7 @@ section {
     flex-direction: column;
     text-align: center;
     gap: 0.5em;
-    max-width: 600px;
+    max-width: 650px;
 }
 
 .info-box h1 {
@@ -135,34 +223,33 @@ section {
 }
 
 .info-box p {
-    opacity: 0.7;
+    color: var(--muted-text);
+    opacity: 0.9;
+    margin-top: 0.4em;
+    font-size: 1.1em;
 }
 
 .btn-box {
     display: flex;
     gap: 1em;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
+/* Highlight the second hero button ("Contact Me") */
 .btn-box .btn:nth-of-type(2) {
-    background-color: white;
-    color: var(--background);
+    background-color: var(--btn-hover-bg);
+    color: var(--btn-hover-text);
 }
 
 .btn-box .btn:nth-of-type(2):hover {
     background-color: transparent;
-    color: white;
+    color: var(--text-color);
 }
 
-::-webkit-scrollbar {
-    width: 10px;
-    background-color: var(--background);
-}
-
-::-webkit-scrollbar-thumb {
-    background: linear-gradient(to bottom, #5272ff, #f23eff);
-    border-radius: 5px;
-}
-
+/* =========================================
+   4. ABOUT SECTION
+   ========================================= */
 #about {
     background-color: var(--second-background);
     display: flex;
@@ -172,11 +259,15 @@ section {
     flex-wrap: wrap;
 }
 
+/* Portrait in About: cover fills rounded box without clipping top of head */
 #about img {
     width: 280px;
+    height: 320px;
     max-width: 100%;
     border-radius: 1em;
     object-fit: cover;
+    object-position: center top;
+    border: 2px solid var(--border-color);
 }
 
 .about-box {
@@ -192,8 +283,8 @@ section {
 }
 
 .about-box p {
-    color: aliceblue;
-    opacity: 0.8;
+    color: var(--muted-text);
+    line-height: 1.6;
 }
 
 .about-box h2 {
@@ -206,7 +297,6 @@ section {
     display: flex;
     flex-direction: column;
     gap: 0.8em;
-    color: white;
 }
 
 .hobbies ul li span {
@@ -224,6 +314,9 @@ section {
     font-size: 1.2em;
 }
 
+/* =========================================
+   5. ACHIEVEMENT SECTION
+   ========================================= */
 #achievement {
     background-color: var(--background);
 }
@@ -236,16 +329,16 @@ section {
 }
 
 .box {
-    border: 1px solid rgb(49, 49, 49);
+    border: 1px solid var(--border-color);
     border-radius: 0.8em;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     padding: 1.5em;
     gap: 1em;
-    color: white;
+    color: var(--text-color);
     background-color: var(--second-background);
-    transition: 0.3s ease-in-out;
+    transition: 0.3s ease-in-out, background-color 0.3s ease, border-color 0.3s ease;
     overflow: hidden;
 }
 
@@ -254,25 +347,37 @@ section {
     border-color: #5272ff;
 }
 
-/* Image container wrapper */
+/* Wrapper keeps achievement photos visible without cropping */
 .box .img-box {
     width: 100%;
-    height: 250px; /* Adjust height if you want more room for the image */
+    height: 250px;
+    padding: 0.4em;
     border-radius: 0.5em;
     overflow: hidden;
-    background-color: rgba(0, 0, 0, 0.3); /* Optional: fills empty space around uncropped photos */
+    background-color: rgba(128, 128, 128, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .box img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain; /* Displays the ENTIRE image without cropping any content */
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
     object-position: center;
     transition: 0.3s ease-in-out;
 }
+
+.box p {
+    color: var(--muted-text);
+    line-height: 1.5;
+}
+
+/* =========================================
+   6. CONTACT FORM SECTION
+   ========================================= */
 #contact {
     background-color: var(--second-background);
 }
@@ -297,7 +402,6 @@ form .input-box {
 
 .input-box span {
     font-size: 1.1em;
-    color: white;
 }
 
 form input,
@@ -308,8 +412,9 @@ form textarea {
     border-radius: 0.5em;
     border: 1px solid #5272ff;
     background-color: var(--background);
-    color: white;
+    color: var(--text-color);
     outline: none;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 form input:focus,
@@ -317,6 +422,28 @@ form textarea:focus {
     border-color: #f23eff;
 }
 
+/* Form submission feedback message */
+.form-status {
+    font-size: 1.05em;
+    text-align: center;
+    min-height: 1.4em;
+}
+
+.form-status.success {
+    color: #059669;
+}
+
+body:not(.light-mode) .form-status.success {
+    color: #08e94f;
+}
+
+.form-status.error {
+    color: #e11d48;
+}
+
+/* =========================================
+   7. FOOTER & SOCIAL LINKS
+   ========================================= */
 footer {
     display: flex;
     align-items: flex-start;
@@ -325,8 +452,9 @@ footer {
     background-color: var(--background);
     width: 100%;
     padding: 3em 10%;
-    border-top: 1px solid #333;
+    border-top: 1px solid var(--border-color);
     flex-wrap: wrap;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .col-left {
@@ -339,7 +467,7 @@ footer {
     display: flex;
     align-items: center;
     gap: 1em;
-    color: white;
+    color: var(--text-color);
 }
 
 .col-box i {
@@ -355,7 +483,7 @@ footer {
     display: flex;
     align-items: center;
     gap: 1em;
-    color: white;
+    color: var(--text-color);
     transition: 0.3s ease;
 }
 
@@ -377,14 +505,15 @@ footer {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #2a2a2a;
-    color: white;
+    background: var(--social-bg);
+    color: var(--text-color);
     font-size: 1.3em;
     transition: 0.3s ease-in-out;
 }
 
 .social-icons a:hover {
     background: linear-gradient(to right, #5272ff, #f23eff);
+    color: #ffffff;
     transform: translateY(-3px);
 }
 
@@ -392,18 +521,31 @@ footer {
     display: flex;
     flex-direction: column;
     gap: 0.5em;
-    color: white;
+    color: var(--text-color);
     max-width: 400px;
 }
 
-/* Base styles */
+.col-right span {
+    font-size: 1.2em;
+    font-weight: 700;
+}
+
+.col-right p {
+    color: var(--muted-text);
+    line-height: 1.5;
+}
+
+/* =========================================
+   8. MOBILE MENU BUTTON
+   ========================================= */
 #menu-icon {
     font-size: 1.8rem;
-    color: white;
+    color: var(--text-color);
     cursor: pointer;
     transition: 0.3s ease;
 }
 
+/* Hidden on desktop; shown via media query below */
 .menu-btn {
     display: none;
     align-items: center;
@@ -417,12 +559,150 @@ footer {
 }
 
 .menu-btn span {
-    color: white;
     font-size: 1.1rem;
     font-weight: 600;
 }
 
-/* Mobile & Tablet Styles */
+/* =========================================
+   9. GCASH POPUP MODAL ("HELP ME")
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5em;
+    z-index: 2000;
+}
+
+/* Toggled on by script.js when #help-btn is clicked */
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-card {
+    position: relative;
+    background-color: var(--second-background);
+    color: var(--text-color);
+    border: 1px solid #5272ff;
+    border-radius: 1em;
+    padding: 2em 1.8em;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    animation: modalPop 0.25s ease-out;
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.8em;
+    right: 0.8em;
+    background: var(--social-bg);
+    color: var(--text-color);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.modal-close:hover {
+    background: #f23eff;
+    color: #ffffff;
+}
+
+.modal-card h2 {
+    font-size: 1.9em;
+    margin-bottom: 0.4em;
+}
+
+.modal-subtitle {
+    color: var(--muted-text);
+    font-size: 0.98em;
+    margin-bottom: 1.2em;
+}
+
+/* Tall container fits the full portrait GCash screenshot without clipping */
+.gcash-img-box {
+    width: 100%;
+    max-width: 270px;
+    height: 430px;
+    margin: 0 auto 1.2em;
+    padding: 0.4em;
+    border-radius: 0.8em;
+    overflow: hidden;
+    background-color: #0b63f6;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gcash-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 0.5em;
+}
+
+.gcash-details p {
+    margin-bottom: 0.55em;
+    font-size: 1.05em;
+}
+
+.gcash-meta {
+    color: var(--muted-text);
+    font-size: 0.98em;
+}
+
+.gcash-num-text,
+.gcash-id-text {
+    font-weight: 700;
+}
+
+.copy-btn {
+    margin-top: 0.4em;
+    padding: 0.45em 1em;
+    font-size: 0.95em;
+    border-color: #08e94f;
+}
+
+.copy-feedback {
+    color: #059669;
+    font-size: 0.92em;
+    min-height: 1.2em;
+    margin-top: 0.5em;
+}
+
+body:not(.light-mode) .copy-feedback {
+    color: #08e94f;
+}
+
+/* =========================================
+   10. RESPONSIVE MEDIA QUERIES
+   ========================================= */
+/* Tablet and smaller screens */
 @media (max-width: 950px) {
     nav .nav-btn {
         display: none;
@@ -432,47 +712,15 @@ footer {
         display: flex;
     }
 
+    /* Slide-down mobile navigation drawer */
     nav .link {
         position: absolute;
         top: 100%;
         left: 0;
         width: 100%;
         padding: 1.5em;
-        background-color: rgba(24, 24, 24, 0.98);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1.5em;
-        transform: translateY(-150%);
-        opacity: 0;
-        transition: all 0.3s ease-in-out;
-        pointer-events: none;
-    }
-
-    nav .link.active {
-        transform: translateY(0);
-        opacity: 1;
-        pointer-events: auto;
-    }
-}
-
-/* Responsive Styles */
-@media (max-width: 950px) {
-    nav .nav-btn {
-        display: none;
-    }
-
-    #menu {
-        display: block;
-    }
-
-    nav .link {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 1.5em;
-        background-color: rgba(24, 24, 24, 0.98);
+        background-color: var(--nav-bg);
+        border-bottom: 1px solid var(--border-color);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -498,14 +746,28 @@ footer {
     }
 }
 
+/* Mobile phone screens */
 @media (max-width: 768px) {
     section {
         padding: 6em 6% 3em;
     }
 
+    .header {
+        font-size: 2.3em;
+    }
+
     #home img {
         width: 140px;
         height: 140px;
+    }
+
+    #about img {
+        height: 260px;
+    }
+
+    .gcash-img-box {
+        max-width: 230px;
+        height: 360px;
     }
 
     .info-box h1 {
