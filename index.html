@@ -9,22 +9,28 @@
 </head>
 <body>
 
+  <!-- =========================================================
+       NAVIGATION BAR
+       ========================================================= -->
   <nav>
-    <a href="#" class="logo"><span>My Portfolio</span></a>
+    <a href="#home" class="logo"><span>My Portfolio</span></a>
 
     <ul class="link">
-      <li><a href="#home">Home</a></li>
+      <li><a href="#home" class="active">Home</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#achievement">Achievement</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
 
     <div class="nav-actions">
+      <!-- Theme Switcher: Triggers toggleTheme() in script.js -->
       <button type="button" id="theme-toggle-btn" class="theme-btn" aria-label="Toggle Dark or Light Mode" title="Switch Theme">
         <i class="bx bx-sun" id="theme-icon"></i>
       </button>
 
-      <button class="menu-btn" id="menu-toggle-btn" aria-label="Toggle Navigation Menu">
+      <!-- Mobile Menu Button: Visible only on screens <= 950px -->
+      <button type="button" class="menu-btn" id="menu-toggle-btn" aria-label="Toggle Navigation Menu" aria-expanded="false">
         <span>Menu</span>
         <i class="bx bx-menu" id="menu-icon"></i>
       </button>
@@ -33,37 +39,40 @@
     </div>
   </nav>
 
-  <!-- Home section -->
+  <!-- =========================================================
+       HOME SECTION
+       ========================================================= -->
   <section id="home">
     <img src="mypic.jpg" alt="Jhonsel Temporosa">
 
     <div class="info-box">
-      <div>
-        <h1><span>Hello, I'm Jhonsel</span></h1>
-        <h3><span>I am a student in Catsu</span> <span>Located in Calatagan Virac Catanduanes</span></h3>
-        <p>Hi I am Jhonsel Temporosa, Student of Catanduanes State University.</p>
-      </div>
+      <h1><span>Hello, I'm Jhonsel Temporosa</span></h1>
+      <h3><span>BS Computer Science Student</span> · CatSU, Virac, Catanduanes</h3>
+      <p>Learning and study about programming to enchance my knowledge about this course I take.</p>
     </div>
 
     <div class="btn-box">
-      <button type="button" id="help-btn" class="btn">Help me</button>
+      <a href="#projects" class="btn">View Projects</a>
       <a href="#contact" class="btn">Contact Me</a>
+      <button type="button" id="help-btn" class="btn">Help me</button>
     </div>
   </section>
 
-  <!-- About me -->
+  <!-- =========================================================
+       ABOUT SECTION
+       ========================================================= -->
   <section id="about">
     <div class="about-box">
       <div class="about-info">
-        <h1><span>About me</span></h1>
+        <h2><span>About me</span></h2>
         <p>
-          I live in San Jose Oco Viga Catanduanes
-          <br>Born on January 27, 2007
-          <br>I am currently taking the course Bachelor of Science in Computer Science
+          I live in San Jose Oco, Viga, Catanduanes.<br>
+          Born on January 27, 2007.<br>
+          I am currently pursuing a Bachelor of Science in Computer Science at Catanduanes State University (CatSU).
         </p>
       </div>
 
-      <h2><span>Hobbies</span></h2>
+      <h3><span>Hobbies</span></h3>
 
       <div class="hobbies">
         <ul>
@@ -80,24 +89,78 @@
       </div>
     </div>
 
-    <img src="mypic.jpg" alt="Jhonsel Temporosa">
+    <img src="mypic.jpg" alt="Jhonsel Temporosa portrait">
   </section>
 
-  <!-- Achievement Section -->
+  <!-- =========================================================
+       PROJECTS SECTION (NEW)
+       ========================================================= -->
+  <section id="projects">
+    <h2 class="header"><span>My Projects</span></h2>
+
+    <div class="projects-container">
+      <!-- Project Card 1 -->
+      <article class="box project-card">
+        <div class="project-top">
+          <i class="bx bx-credit-card-front project-icon"></i>
+          <div class="tech-tags">
+            <span>Java</span>
+            <span>Java Swing</span>
+            <span>OOP</span>
+          </div>
+        </div>
+        <h3><span>Java Swing Mini ATM System</span></h3>
+        <p>
+          A graphical desktop banking simulation supporting multi-account PIN authentication,
+          balance inquiries, deposits, withdrawals.
+        </p>
+        <div class="project-links">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm">
+            <i class="bx bxl-github"></i> Source Code
+          </a>
+        </div>
+      </article>
+
+      <!-- Project Card 2 -->
+      <article class="box project-card">
+        <div class="project-top">
+          <i class="bx bx-code-alt project-icon"></i>
+          <div class="tech-tags">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+          </div>
+        </div>
+        <h3><span>Personal Portfolio Website</span></h3>
+        <p>
+          A responsive single-page portfolio featuring persistent dark/light themes,
+          scrollspy navigation, an AJAX contact form, and an interactive GCash modal.
+        </p>
+        <div class="project-links">
+          <a href="#home" class="btn btn-sm">
+            <i class="bx bx-link-external"></i> Live Demo
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ACHIEVEMENT SECTION
+       ========================================================= -->
   <section id="achievement">
-    <h1 class="header"><span>Achievement</span></h1>
+    <h2 class="header"><span>Achievement</span></h2>
 
     <div class="achievement-container">
       <div class="box">
         <div class="img-box">
           <img src="dlc.jpg" alt="SJNHS Drum and Lyre Corps">
         </div>
-        <h1><span>Part of SJNHS DLC</span></h1>
+        <h3><span>Part of SJNHS DLC</span></h3>
         <p>
-          I was once a part of our school DLC from grade 10 to grade 12,
-          and the remarkable part in that time was our first time competition
-          in Catanduangan Festival where we were only one step ahead shorter
-          of getting first place in that competition.
+          I was part of our school Drum and Lyre Corps from Grade 10 to Grade 12.
+          A highlight was competing in the Catanduangan Festival, where our team finished
+          just one step shy of first place in our debut competition.
         </p>
       </div>
 
@@ -105,36 +168,37 @@
         <div class="img-box">
           <img src="OIP.jpg" alt="Chess Municipal Meet">
         </div>
-        <h1><span>4th place in chess</span></h1>
+        <h3><span>4th Place in Chess</span></h3>
         <p>
-          I once competed in our municipal meet in chess. At that time I was new
-          to the game called chess and didn't have enough time to prepare and
-          practice, so I placed 4th.
+          Competed in our municipal meet in chess while still new to the game and
+          with limited preparation time, earning 4th place overall.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Contact section -->
+  <!-- =========================================================
+       CONTACT SECTION
+       ========================================================= -->
   <section id="contact">
-    <h1 class="header"><span>Contact</span></h1>
+    <h2 class="header"><span>Contact</span></h2>
 
     <form id="contact-form" action="https://formsubmit.co/ajax/temporosajhonsel14@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New Message from Your Portfolio Website">
       <input type="hidden" name="_captcha" value="false">
 
       <div class="input-box">
-        <span>Full Name</span>
+        <label for="sender-name"><span>Full Name</span></label>
         <input type="text" name="name" id="sender-name" placeholder="Enter Your Full Name" required>
       </div>
 
       <div class="input-box">
-        <span>Your Email</span>
+        <label for="sender-email"><span>Your Email</span></label>
         <input type="email" name="email" id="sender-email" placeholder="Enter Your Email" required>
       </div>
 
       <div class="input-box">
-        <span>Your Message</span>
+        <label for="sender-message"><span>Your Message</span></label>
         <textarea name="message" id="sender-message" rows="4" placeholder="Enter Your Message" required></textarea>
       </div>
 
@@ -143,7 +207,9 @@
     </form>
   </section>
 
-  <!-- Footer -->
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
   <footer>
     <div class="col-left">
       <div class="col-box">
@@ -167,7 +233,7 @@
         </a>
       </div>
 
-      <!-- Social Media Icons -->
+      <!-- TODO: Replace with your actual Facebook, GitHub, and Instagram profile URLs -->
       <div class="social-icons">
         <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
         <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bx bxl-github"></i></a>
@@ -176,20 +242,22 @@
     </div>
 
     <div class="col-right">
-      <span>About My journey to College</span>
+      <span>About My Journey to College</span>
       <p>Stepping into BS Computer Science at Catanduanes State University and building projects one step at a time.</p>
     </div>
   </footer>
 
-  <!-- GCash Modal ("Help me") -->
-  <div id="gcash-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="gcash-modal-title">
+  <!-- =========================================================
+       GCASH MODAL ("HELP ME")
+       ========================================================= -->
+  <div id="gcash-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gcash-modal-title">
     <div class="modal-card">
       <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close GCash Modal">
         <i class="bx bx-x"></i>
       </button>
 
       <h2 id="gcash-modal-title"><span>Support via GCash</span></h2>
-      <p class="modal-subtitle">Scan the InstaPay / GCash QR code below (transfer fees may apply):</p>
+      <p class="modal-subtitle">Scan the InstaPay / GCash QR code below (any amount can help thank you):</p>
 
       <div class="gcash-img-box">
         <img src="gcash.jpg" alt="GCash QR Code for DA**A M** O.">
@@ -197,12 +265,13 @@
 
       <div class="gcash-details">
         <p><strong>Account Name:</strong> DA**A M** O.</p>
-        <p class="gcash-meta"><strong>Mobile No.:</strong> <span id="gcash-number" class="gcash-num-text">+63 948 026 ••••</span></p>
+        <!-- data-copy holds the clean number to copy; replace with full number if you want it copyable -->
+        <p class="gcash-meta"><strong>Mobile No.:</strong> <span id="gcash-number" class="gcash-num-text" data-copy="09480260000">+63 948 026 ••••</span></p>
         <p class="gcash-meta"><strong>User ID:</strong> <span class="gcash-id-text">•••••••••••2TWBDW</span></p>
         <button type="button" id="copy-gcash-btn" class="btn copy-btn">
           <i class="bx bx-copy"></i> Copy Mobile No.
         </button>
-        <p id="copy-feedback" class="copy-feedback"></p>
+        <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
       </div>
     </div>
   </div>
