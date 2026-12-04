@@ -11,9 +11,7 @@
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
-/* Dark mode theme variables (default)
-   Importance: Centralizes all colors so toggling .light-mode
-   updates the entire website instantly without duplicating CSS rules. */
+/* Dark mode theme variables*/
 :root {
     --background: rgb(24, 24, 24);
     --second-background: rgb(32, 32, 32);
@@ -56,8 +54,6 @@ body {
 
 /* =========================================
    2. NAVIGATION BAR & THEME BUTTON
-   Importance: Keeps navigation accessible at all times while
-   visually indicating which section the user is currently viewing.
    ========================================= */
 nav {
     position: fixed;
@@ -344,9 +340,7 @@ section {
 }
 
 /* =========================================
-   5. PROJECTS SECTION (NEW)
-   Importance: Uses CSS Grid auto-fit so project cards stay balanced
-   across mobile, tablet, and desktop screens.
+   5. PROJECTS SECTION
    ========================================= */
 #projects {
     background-color: var(--background);

@@ -123,7 +123,7 @@ copyBtn.addEventListener("click", () => {
 });
 
 /* =========================================================
-   5. AJAX CONTACT FORM SUBMISSION
+   5.CONTACT FORM SUBMISSION
    ========================================================= */
 const form = document.querySelector("#contact-form");
 const submitBtn = document.querySelector("#submit-btn");
