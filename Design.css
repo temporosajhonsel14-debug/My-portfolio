@@ -1,7 +1,5 @@
 /* =========================================
    1. GLOBAL RESET & BASE TYPOGRAPHY
-   Importance: Resets inconsistent browser margins/paddings and
-   sets a clean sans-serif font for sharper screen readability.
    ========================================= */
 * {
     margin: 0;
